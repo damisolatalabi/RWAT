@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-wrap: wrap;          /* arrange the four corners in a 2×2 grid */
+}
+
+/* Each corner is an invisible quarter of the screen */
+.corner {
+    width: 50%;
+    height: 50%;
+    display: flex;            /* flex so the box can sit in a chosen corner */
+}
+
+#top-left     { justify-content: flex-start; align-items: flex-start; }
+#top-right    { justify-content: flex-end;   align-items: flex-start; }
+#bottom-left  { justify-content: flex-start; align-items: flex-end;   }
+#bottom-right { justify-content: flex-end;   align-items: flex-end;   }
+
+/* The orange (salmon) box */
+.box {
+    width: 120px;
+    height: 120px;
+    background: salmon;
+    cursor: grab;
+}
+
+.box:active {
+    cursor: grabbing;
+}
+
+/* The "Moving box" label — fixed to the centre of the page */
+.label {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+    font-family: sans-serif;
+    font-size: 20px;
+    pointer-events: none;   /* clicks pass through to the page below */
+}
