@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <dialog open id="registrationDialog">
+        <form id="registrationForm">
+            <h1>Create your account</h1>
+            <p><span class="required">*</span> Required field</p>
+
+            <!-- ============ SECTION 1 ============ -->
+            <fieldset>
+                <legend>Account Information</legend>
+
+                <div class="field">
+                    <label for="username">Username <span class="required">*</span></label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        minlength="8"
+                        maxlength="12"
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!&quot;#%&amp;*_=\+\-\$\^]).{8,12}"
+                        title="8–12 characters with at least one lowercase, one uppercase, one digit, and one special character (! # % & * _ = + - $ ^)"
+                    >
+                    <small>8–12 characters with at least one lowercase, one uppercase, one digit, and one special character (! # % &amp; * _ = + - $ ^).</small>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" aria-describedby="dob-help">
+                    <small id="dob-help">
+                        <strong>Why we ask:</strong> Your date of birth helps us verify that you meet the minimum age (13+) for the discussion board and lets us tailor content appropriately. We never share this with third parties. Format: DD/MM/YYYY.
+                    </small>
+                </div>
+
+            </fieldset>
+
+            <!-- ============ SECTION 2 ============ -->
+            <fieldset>
+                <legend>Additional Information (Optional)</legend>
+
+                <!-- Purpose -->
+                <div class="field">
+                    <p>Purpose of joining (select all that apply):</p>
+                    <label>
+                        <input type="checkbox" name="purpose" value="work">
+                        Work
+                    </label>
+                    <label>
+                        <input type="checkbox" name="purpose" value="hobbies">
+                        Hobbies
+                    </label>
+                    <label>
+                        <input type="checkbox" name="purpose" value="entertainment">
+                        Entertainment
+                    </label>
+                </div>
+
+                <!-- Boards of interest -->
+                <div class="field">
+                    <label for="boards">Boards of Interest:</label>
+                    <select id="boards" name="boards" multiple size="5">
+                        <option value="tech">Technology</option>
+                        <option value="books">Books &amp; Literature</option>
+                        <option value="music">Music</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="science">Science</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                    <small>Hold Ctrl (or Cmd on Mac) to select multiple topics.</small>
+                </div>
+
+                <!-- Volunteering -->
+                <div class="field">
+                    <p>Volunteering Availability:</p>
+                    <label>
+                        <input type="radio" name="volunteering" value="none" checked>
+                        Not available
+                    </label>
+                    <label>
+                        <input type="radio" name="volunteering" value="1hour">
+                        1 hour / week
+                    </label>
+                    <label>
+                        <input type="radio" name="volunteering" value="2-3hours">
+                        2–3 hours / week
+                    </label>
+                    <label>
+                        <input type="radio" name="volunteering" value="4-5hours">
+                        4–5 hours / week
+                    </label>
+                </div>
+
+                <!-- Profile image -->
+                <div class="field">
+                    <label for="avatar">Profile Image:</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*">
+                    <small>Optional: upload a picture (PNG or JPG).</small>
+                </div>
+
+            </fieldset>
+
+            <button type="submit">Register</button>
+        </form>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>
