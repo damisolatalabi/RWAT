@@ -70,6 +70,19 @@
             .card-back {
                 transform: rotateY(180deg);
             }
+            #show-average-btn {
+            margin-top: 1.5em;
+            padding: 0.5em 1.5em;
+            font-size: 1rem;
+            cursor: pointer;
+            }
+            #average-result {
+                font-size: 1.1rem;
+                font-weight: bold;
+                color: #333;
+            }
+
+        
         </style>
         <div class="card card-face-down">    
             <svg class="card-front" height="100" width="100">
@@ -87,6 +100,9 @@
    
     <!-- ************* your element rendering (the name will be different!) -->
     <memory-game size="3x4"></memory-game>
+
+    <button id="show-average-btn">Show average clicks</button>
+    <p id="average-result"></p>
 
     <!-- Win screen (hidden by default, shown when the game ends). -->
     <div id="win-screen">
