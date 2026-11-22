@@ -1,5 +1,5 @@
 import { ShapeCard } from './shapecard.js';
-
+import {saveGameResult} from './firebase.js';   
 /**
  * MemoryGame
  * ----------
@@ -247,6 +247,12 @@ class MemoryGame extends HTMLElement {
         // Hide the board so only the win screen is visible
         // (matches the "different page" look in your screenshot).
         this.style.display = 'none';
+
+        // Save the game result to Firebase
+        saveGameResult(this.#state.clicks).catch(err => {
+            console.error('Error saving game result:', err);
+        });
+
 
         // `playAgain` is re-assigned every win so it can't be attached twice.
         // (Using the property instead of addEventListener avoids stacking listeners.)
