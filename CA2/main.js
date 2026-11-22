@@ -1,5 +1,5 @@
 import { ShapeCard } from './shapecard.js';
-import {saveGameResult} from './firebase.js';   
+import {saveGameResult, getAverageClicks} from './firebase.js';   
 /**
  * MemoryGame
  * ----------
@@ -39,7 +39,7 @@ class MemoryGame extends HTMLElement {
         this.#renderBoard();
         this.#wireUpAverageButton();
     }
-    
+
     #wireUpAverageButton() {
         const btn = document.getElementById('show-average-btn');
         const resultEl = document.getElementById('average-result');
