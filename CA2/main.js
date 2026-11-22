@@ -37,6 +37,29 @@ class MemoryGame extends HTMLElement {
     connectedCallback() {
         this.#renderStyles();
         this.#renderBoard();
+        this.#wireUpAverageButton();
+    }
+    
+    #wireUpAverageButton() {
+        const btn = document.getElementById('show-average-btn');
+        const resultEl = document.getElementById('average-result');
+
+        if (!btn || !resultEl) return;
+
+        btn.onclick = async () => {
+            btn.disabled = true;
+            resultEl.textContent = 'Loading...';
+            
+            try {
+                const avg = await getAverageClicks();
+                resultEl.textContent = `Average clicks to win: ${avg.toFixed(1)}`;
+            } catch (err) {
+                console.error('Failed to fetch average:', err);
+                resultEl.textContent = 'Could not load data.';
+            } finally {
+                btn.disabled = false;
+            }
+        };
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
