@@ -1,5 +1,7 @@
 import { ShapeCard } from './shapecard.js';
 import {saveGameResult, getAverageClicks} from './firebase.js';   
+import { calcuatePairs, parseSizeString } from './gameLogic.js ';
+
 /**
  * MemoryGame
  * ----------
@@ -78,32 +80,16 @@ class MemoryGame extends HTMLElement {
      */
     #parseSize() {
         const raw = (this.getAttribute('size') || '').trim();
-        const match = raw.match(/^(\d+)\s*[xX]\s*(\d+)$/);
-
-        if (!match) {
-            throw new Error(
-                `Invalid size attribute "${raw}". Expected format "rows x columns" e.g. "3 x 4".`
-            );
-        }
-
-        const rows = parseInt(match[1], 10);
-        const cols = parseInt(match[2], 10);
-
+        const { rows, cols } = parseSizeString(raw);
+        
         if (rows <= 0 || cols <= 0) {
-            throw new Error(`Invalid size "${raw}". Rows and columns must be positive.`);
+            throw new Error("Rows and columns must be positive.");
         }
-        if ((rows * cols) % 2 !== 0) {
-            throw new Error(
-                `Invalid size "${raw}". Total cards (${rows * cols}) must be even so each shape has a pair.`
-            );
-        }
-
         return { rows, cols };
     }
 
     
     // Game state
-    
 
     /**
      * Creates a fresh state object.
@@ -166,7 +152,7 @@ class MemoryGame extends HTMLElement {
     #renderBoard() {
         const { rows, cols } = this.#parseSize();
         const totalCards = rows * cols;
-        const pairs = totalCards / 2;
+        const pairs = calculatePairs(rows, cols);
 
         this.#resetState();
         this.#state.totalPairs = pairs;
