@@ -32,7 +32,7 @@ class MemoryGame extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' });
+        this.attachShadow({ mode: 'open' }); // creates a shadow DOM for encapsulation
         this.#shadow = this.shadowRoot;
     }
 
@@ -60,14 +60,14 @@ class MemoryGame extends HTMLElement {
                 console.error('Failed to fetch average:', err);
                 resultEl.textContent = 'Could not load data.';
             } finally {
-                btn.disabled = false;
+                btn.disabled = false; // re-enable button after operation completes
             }
         };
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
         if (name === 'size' && oldValue !== null && oldValue !== newValue) {
-            this.#renderBoard();
+            this.#renderBoard(); // re-render the board if the size attribute changes
         }
     }
 
@@ -118,7 +118,7 @@ class MemoryGame extends HTMLElement {
         const style = document.createElement('style');
         style.id = 'board-styles';
         style.textContent = `
-            :host { display: block; }
+            :host { display: block; } /* ensures the custom element behaves like a block-level element in the DOM */
 
             .board {
                 display: grid;
@@ -137,7 +137,7 @@ class MemoryGame extends HTMLElement {
             /* Matched cards are visually "locked" and no longer clickable. */
             .board shape-card.matched {
                 cursor: default;
-                opacity: 0.85;
+                opacity: 0.85; /* slightly faded to indicate they're done */
             }
         `;
         this.#shadow.appendChild(style);
@@ -217,8 +217,8 @@ class MemoryGame extends HTMLElement {
             // Lock both cards so they can't be clicked again.
             a.classList.add('matched');
             b.classList.add('matched');
-            this.#state.flipped = [];
-            this.#state.matched++;
+            this.#state.flipped = []; // reset for next pair
+            this.#state.matched++; //adds 1 to the matched pairs count
 
             if (this.#state.matched === this.#state.totalPairs) {
                 this.#winGame();
