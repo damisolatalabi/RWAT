@@ -1,6 +1,6 @@
 import { ShapeCard } from './shapecard.js';
-import {saveGameResult, getAverageClicks} from './firebase.js';   
-import { calcuatePairs, parseSizeString } from './gameLogic.js ';
+import {saveGameResult, getAverageClicks} from './firebase.js';    //checks firebase.js for functions to save and retrieve game results
+import {calculatePairs, parseSizeString } from './gameLogic.js ';
 
 /**
  * MemoryGame
@@ -42,6 +42,7 @@ class MemoryGame extends HTMLElement {
         this.#wireUpAverageButton();
     }
 
+    //this method wires up the "Show Average" button to fetch and display the average clicks from Firebase
     #wireUpAverageButton() {
         const btn = document.getElementById('show-average-btn');
         const resultEl = document.getElementById('average-result');
@@ -49,7 +50,7 @@ class MemoryGame extends HTMLElement {
         if (!btn || !resultEl) return;
 
         btn.onclick = async () => {
-            btn.disabled = true;
+            btn.disabled = true; // disable button to prevent multiple clicks while loading
             resultEl.textContent = 'Loading...';
             
             try {
@@ -70,9 +71,9 @@ class MemoryGame extends HTMLElement {
         }
     }
 
-    // ---------------------------------------------------------------
+    
     // Size parsing
-    // ---------------------------------------------------------------
+    
 
     /**
      * Parses "3 x 4" / "3x4" into { rows, cols }.
@@ -108,7 +109,7 @@ class MemoryGame extends HTMLElement {
     }
 
     
-    // Rendering
+    // Rendering is split into two parts: styles and the board itself.
     // 
 
     #renderStyles() {
@@ -159,13 +160,13 @@ class MemoryGame extends HTMLElement {
 
         this.#board = document.createElement('div');
         this.#board.className = 'board';
-        this.#board.style.setProperty('--rows', rows);
+        this.#board.style.setProperty('--rows', rows); //connects the css variable --rows to the number of rows in the board
         this.#board.style.setProperty('--cols', cols);
         this.#board.innerHTML = ShapeCard.getUniqueRandomCardsAsHTML(pairs, true);
 
         this.#shapeCards = [...this.#board.querySelectorAll('shape-card')];
         this.#shapeCards.forEach(card => {
-            card.addEventListener('click', () => this.#handleCardClick(card));
+            card.addEventListener('click', () => this.#handleCardClick(card)); //this is an anonymous function that calls the #handleCardClick method with the clicked card as an argument
         });
 
         const existing = this.#shadow.querySelector('.board');
