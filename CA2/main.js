@@ -1,6 +1,6 @@
 import { ShapeCard } from './shapecard.js';
 import {saveGameResult, getAverageClicks} from './firebase.js';    //checks firebase.js for functions to save and retrieve game results
-import {calculatePairs, parseSizeString } from './gameLogic.js ';
+import {calculatePairs, parseSizeString } from './gameLogic.js';
 
 /**
  * MemoryGame
